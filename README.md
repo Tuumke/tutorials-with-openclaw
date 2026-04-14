@@ -12,6 +12,9 @@ Provision and harden a fresh Ubuntu VPS from scratch. Covers user management, SS
 ### [2. Setting Up Docker and Docker Compose](./2.%20Setting%20up%20Docker%20and%20Docker-Compose/README.md)
 Install Docker Engine and Docker Compose on Ubuntu. Covers core concepts, writing Compose files, managing volumes, environment variables, inter-service networking, and firewall considerations.
 
+### [3. Setting up Traefik, Dockhand and CF Companion](./3.%20Setting%20up%20Traefik%2C%20Dockhand%20and%20CF%20Companion/README.md)
+Set up a reverse proxy stack with automatic HTTPS via Cloudflare DNS challenge, automatic DNS record creation, a Docker management UI, and a hardened socket proxy so no container touches the Docker socket directly.
+
 ---
 
 ## About

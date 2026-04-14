@@ -367,6 +367,4 @@ sudo ufw allow 443/tcp
 
 ## Next Steps
 
-- Set up a reverse proxy with Nginx or Traefik
-- Configure SSL with Let's Encrypt
-- Deploy your first real application stack
+- **[3. Setting up Traefik, Dockhand and CF Companion](../3.%20Setting%20up%20Traefik%2C%20Dockhand%20and%20CF%20Companion/README.md)** — set up a reverse proxy with automatic HTTPS, automatic DNS records, and a Docker management UI
