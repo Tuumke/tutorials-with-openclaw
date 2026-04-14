@@ -168,9 +168,17 @@ TRAEFIK_DASHBOARD_AUTH=admin:$$apr1$$xxxx$$xxxx
 
 Generate a hashed password for the Traefik dashboard:
 
+**Linux / macOS:**
+
 ```bash
 sudo apt install -y apache2-utils
 htpasswd -nb admin yourpassword
+```
+
+**Windows** (uses Docker to run `htpasswd`):
+
+```powershell
+docker run --rm httpd:2.4-alpine htpasswd -nb admin yourpassword
 ```
 
 Copy the output into `TRAEFIK_DASHBOARD_AUTH`. In the `.env` file, escape `$` as `$$`.

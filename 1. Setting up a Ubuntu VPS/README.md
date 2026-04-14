@@ -71,8 +71,16 @@ This creates two files:
 
 ### 3.2 Copy the Public Key to the Server
 
+**Linux / macOS:**
+
 ```bash
 ssh-copy-id deploy@YOUR_SERVER_IP
+```
+
+**Windows** (`ssh-copy-id` is not available — use PowerShell instead):
+
+```powershell
+Get-Content "$env:USERPROFILE\.ssh\id_ed25519.pub" | ssh deploy@YOUR_SERVER_IP "mkdir -p ~/.ssh && cat >> ~/.ssh/authorized_keys && chmod 600 ~/.ssh/authorized_keys"
 ```
 
 Or manually — paste the contents of `~/.ssh/id_ed25519.pub` into the server:
@@ -262,7 +270,7 @@ Clean up defaults:
 # Set a meaningful hostname
 sudo hostnamectl set-hostname my-server
 
-# Set your timezone
+# Set your timezone (see https://en.wikipedia.org/wiki/List_of_tz_database_time_zones for all valid values)
 sudo timedatectl set-timezone Europe/Amsterdam
 
 # Verify
