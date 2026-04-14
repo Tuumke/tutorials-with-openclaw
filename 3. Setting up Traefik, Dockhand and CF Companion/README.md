@@ -129,7 +129,23 @@ Key points:
 
 ---
 
-## 5. Environment Variables
+## 5. Create the Base DNS Record (Once)
+
+Instead of pointing every service directly at your server's IP, you create a single A record manually and have CF Companion create CNAME records pointing to it. When your server IP changes, you update one record.
+
+In your Cloudflare dashboard, create this A record:
+
+| Type | Name | Content | Proxy |
+|------|------|---------|-------|
+| A | `server` | `your.server.ip` | DNS only (grey cloud) |
+
+This gives you `server.yourdomain.com → 1.2.3.4`. Every other record CF Companion creates will CNAME to this.
+
+> Keep this record **unproxied** (grey cloud). CNAMEs pointing to it will pick up their own proxy setting.
+
+---
+
+## 6. Environment Variables
 
 Create `~/docker/traefik/.env`:
 
@@ -141,8 +157,8 @@ CF_ZONE_ID=your_cloudflare_zone_id
 # Your domain
 DOMAIN=yourdomain.com
 
-# Public IP of your VPS (used by CF Companion as the DNS record target)
-SERVER_IP=1.2.3.4
+# Base hostname CF Companion uses as CNAME target (the record you created in step 5)
+SERVER_HOSTNAME=server.yourdomain.com
 
 # Traefik dashboard basic auth (generate with: htpasswd -nb admin yourpassword)
 TRAEFIK_DASHBOARD_AUTH=admin:$$apr1$$xxxx$$xxxx
@@ -161,7 +177,7 @@ Copy the output into `TRAEFIK_DASHBOARD_AUTH`. In the `.env` file, escape `$` as
 
 ---
 
-## 6. Docker Compose
+## 7. Docker Compose
 
 Create `~/docker/traefik/docker-compose.yml`:
 
@@ -221,7 +237,7 @@ services:
     environment:
       DOCKER_HOST: tcp://socket-proxy:2375
       CF_TOKEN: ${CF_DNS_API_TOKEN}
-      TARGET_DOMAIN: ${SERVER_IP}
+      TARGET_DOMAIN: ${SERVER_HOSTNAME}
       DOMAIN1: ${DOMAIN}
       DOMAIN1_ZONE_ID: ${CF_ZONE_ID}
       DOMAIN1_PROXIED: "false"
@@ -255,7 +271,7 @@ networks:
 
 ---
 
-## 7. Open Firewall Ports
+## 8. Open Firewall Ports
 
 ```bash
 sudo ufw allow 80/tcp
@@ -264,7 +280,7 @@ sudo ufw allow 443/tcp
 
 ---
 
-## 8. Start the Stack
+## 9. Start the Stack
 
 ```bash
 cd ~/docker/traefik
@@ -287,7 +303,7 @@ This can take up to 2 minutes the first time.
 
 ---
 
-## 9. Verify
+## 10. Verify
 
 | URL | Expected |
 |-----|---------|
@@ -295,11 +311,11 @@ This can take up to 2 minutes the first time.
 | `https://traefik.yourdomain.com` | Traefik dashboard (password prompt) |
 | `https://dockhand.yourdomain.com` | Dockhand UI |
 
-Check that CF Companion created DNS records in your Cloudflare dashboard — you should see A records for `traefik.yourdomain.com` and `dockhand.yourdomain.com` pointing to your server IP.
+Check that CF Companion created DNS records in your Cloudflare dashboard — you should see CNAME records for `traefik.yourdomain.com` and `dockhand.yourdomain.com` pointing to `server.yourdomain.com`.
 
 ---
 
-## 10. Exposing Other Containers Through Traefik
+## 11. Exposing Other Containers Through Traefik
 
 For any container on another stack, attach it to the `traefik-public` network and add labels:
 
@@ -325,13 +341,14 @@ CF Companion will automatically create the DNS record. Traefik will automaticall
 
 ---
 
-## 11. Final Checklist
+## 12. Final Checklist
 
 | Step | Done |
 |------|------|
+| `server.yourdomain.com` A record created manually in Cloudflare | ✓ |
 | `traefik-public` network created | ✓ |
 | `acme.json` created with `chmod 600` | ✓ |
-| `.env` filled in (token, zone ID, domain, server IP) | ✓ |
+| `.env` filled in (token, zone ID, domain, server hostname) | ✓ |
 | Ports 80 and 443 open in UFW | ✓ |
 | Stack started and certificates issued | ✓ |
 | Traefik dashboard accessible over HTTPS | ✓ |
