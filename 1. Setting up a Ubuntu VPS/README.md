@@ -290,7 +290,4 @@ timedatectl
 
 ## Next Steps
 
-- Set up a web server (Nginx/Caddy)
-- Configure SSL with Let's Encrypt
-- Set up a deployment pipeline
-- Configure log monitoring (e.g. `logwatch`, `Loki`)
+- **[2. Setting up Docker and Docker Compose](../2.%20Setting%20up%20Docker%20and%20Docker-Compose/README.md)** — install Docker Engine and Docker Compose, run your first container stack

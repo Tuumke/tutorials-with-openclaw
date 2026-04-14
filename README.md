@@ -6,7 +6,7 @@ A collection of self-contained, practical tutorials for setting up and running p
 
 ## Tutorials
 
-### [1. Setting Up a Ubuntu VPS](./1.%20setup%20VPS/README.md)
+### [1. Setting Up a Ubuntu VPS](./1.%20Setting%20up%20a%20Ubuntu%20VPS/README.md)
 Provision and harden a fresh Ubuntu VPS from scratch. Covers user management, SSH key authentication, firewall configuration, Fail2Ban, and automatic security updates.
 
 ### [2. Setting Up Docker and Docker Compose](./2.%20Setting%20up%20Docker%20and%20Docker-Compose/README.md)

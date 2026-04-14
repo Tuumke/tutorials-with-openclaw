@@ -6,7 +6,7 @@ A step-by-step guide to installing Docker Engine and Docker Compose on Ubuntu, a
 
 ## Prerequisites
 
-- Ubuntu 22.04 LTS VPS (see [1. Setup VPS](../1.%20setup%20VPS/README.md))
+- Ubuntu 22.04 LTS VPS (see [1. Setting up a Ubuntu VPS](../1.%20Setting%20up%20a%20Ubuntu%20VPS/README.md))
 - A non-root user with `sudo` privileges
 - Internet access from the server
 
